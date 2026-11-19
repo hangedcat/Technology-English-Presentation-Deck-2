@@ -1,0 +1,56 @@
+/* =====================================================================
+   HTML panels that look like a printed textbook page: the KeyPoint page (js/keypoint.js) and the vocabulary board (scenes/vocab.js).
+   The page colours (--page, --page-ink, --page-muted, --page-green, --page-hl) are fixed in both themes (css/deck.css).
+   ===================================================================== */
+.kp-veil{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:20;transition:opacity .6s ease}
+.kp-veil.on{opacity:.86}
+.kp-page,.vb{position:absolute;box-sizing:border-box;background:var(--page);color:var(--page-ink);border-radius:10px;
+  box-shadow:10px 12px 0 rgba(6,7,26,.5);pointer-events:none;z-index:21;font-family:"NotoTC","Microsoft JhengHei","PingFang TC",sans-serif}
+.kp-page{left:150px;top:64px;width:1300px;height:790px;padding:104px 96px 56px 130px;transform:translateY(112%);visibility:hidden;
+  transition:transform .7s cubic-bezier(.25,.9,.3,1),visibility 0s linear .7s}
+.kp-page.on{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.25,.9,.3,1),visibility 0s}
+/* running head, part badge, ribbon bookmark */
+.kp-head{position:absolute;left:130px;right:96px;top:34px;height:48px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #D9D3C0;
+  font-family:"SerifEN","Noto Serif",Georgia,serif;font-style:italic;font-size:26px;color:var(--page-muted)}
+.kp-part{font-style:normal;font-weight:700;font-size:26px;color:var(--page);background:var(--page-ink);border-radius:999px;padding:3px 22px 4px}
+.kp-ribbon{position:absolute;left:48px;top:-14px;width:62px;height:196px;background:var(--cloth-a);color:#23213A;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);display:flex;align-items:flex-start;justify-content:center;padding-top:24px;box-sizing:border-box;
+  font-weight:900;font-size:30px;line-height:1.14;letter-spacing:.04em;writing-mode:vertical-rl;text-orientation:upright}
+.kp-body{height:100%;overflow:hidden}
+.kp-text{margin:0;font-family:"SerifEN","Noto Serif",Georgia,serif;font-weight:500;font-size:var(--kpfs,52px);line-height:1.46;color:var(--page-ink);text-align:left}
+.kp-text .seg{transition:opacity .5s ease}
+.kp-text .seg.old{opacity:.5}
+.kp-text .ph{opacity:0;transition:opacity .2s ease}
+.kp-text .ph.in{opacity:1;transition:opacity .35s ease var(--d,0s)}
+.kp-text b{font-weight:700}
+.kp-text sup{font-size:.52em;font-weight:700;vertical-align:.8em;line-height:0;margin-left:.08em;font-family:"SerifEN","Noto Serif",serif}
+.kp-text .vm{color:var(--page-green);font-weight:600}
+.kp-text .vm sup{color:var(--page-green)}
+.kp-text .tm{background:linear-gradient(var(--page-hl),var(--page-hl)) no-repeat left 60% / 0% 78%;padding:0 .1em;margin:0 -.1em;transition:background-size .6s cubic-bezier(.3,.8,.3,1) 0s}
+.kp-text .in .tm{background-size:100% 78%;transition:background-size .6s cubic-bezier(.3,.8,.3,1) var(--md,.4s)}
+.kp-text .tm sup{color:var(--page-ink)}
+.kp-text .lq{display:block;height:0;font-size:150px;line-height:1;color:#E5DFCB;font-family:"SerifEN","Noto Serif",serif;font-style:italic;position:relative;top:-24px;left:-76px}
+
+/* ---- vocabulary board (scenes/vocab.js) ---- */
+.vb{left:60px;top:36px;width:1480px;height:828px;padding:30px 54px 20px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.vb.on{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s}
+.vb-head{display:flex;align-items:baseline;gap:22px;border-bottom:3px solid var(--page-ink);padding-bottom:8px;margin-bottom:12px}
+.vb-head h2{margin:0;font-family:"SerifEN","Noto Serif",Georgia,serif;font-weight:700;font-size:50px;line-height:1.1}
+.vb-head h2 span{color:var(--page-green)}
+.vb-head small{margin-left:auto;font-family:"SerifEN","Noto Serif",serif;font-style:italic;font-size:30px;color:var(--page-muted)}
+.vb-set{position:absolute;left:54px;right:54px;top:112px;bottom:16px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;opacity:0;transition:opacity .45s ease}
+.vb-set.on{opacity:1}
+.vb-set ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.vb-set li{position:relative;padding-left:62px;min-height:80px}
+.vb-set li .n{position:absolute;left:0;top:2px;width:50px;font-family:"SerifEN","Noto Serif",serif;font-weight:700;font-size:32px;color:var(--page-muted);text-align:right}
+.vb-set li .l1{display:flex;align-items:baseline;gap:18px;white-space:nowrap}
+.vb-set li b{font-family:"SerifEN","Noto Serif",Georgia,serif;font-weight:700;font-size:38px;line-height:1.2;color:var(--page-green)}
+.vb-set li i{font-family:"SerifEN","Noto Serif",serif;font-style:normal;font-size:30px;color:var(--page-muted)}
+.vb-set li .l2{font-size:32px;line-height:1.25;color:var(--page-ink)}
+.vb-set li .l2 em{font-family:"SerifEN","Noto Serif",serif;font-size:30px;color:var(--page-muted);margin-right:12px}
+.vb-set.terms li{min-height:112px}
+.vb-set.terms li .n{font-size:34px;color:var(--page-ink);top:4px}
+.vb-set.terms li b{color:var(--page-ink);font-weight:600;font-size:40px;background:linear-gradient(var(--page-hl),var(--page-hl)) no-repeat left 62% / 0% 76%;padding:0 .14em;margin-left:-.14em;transition:background-size .6s cubic-bezier(.3,.8,.3,1) var(--md,.2s)}
+.vb-set.terms.on li b{background-size:100% 76%}
+.vb-set.terms li .l2{font-size:36px;font-weight:700;margin-top:2px}
+.still .kp-page,.still .vb{transition:none!important}

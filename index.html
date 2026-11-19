@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>虛擬實境 Virtual Reality｜第七組</title>
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/panels.css">
+</head>
+<body class="still">
+<div id="stage">
+  <svg id="svg" viewBox="0 0 1600 900" aria-label="簡報畫面"><defs></defs></svg>
+  <!-- 3D views and HTML panels are inserted here, below #svgTop -->
+  <svg id="svgTop" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+</div>
+<div id="notes"></div>
+<div id="hint">→ 空白鍵 或 左鍵：下一步　← 或 右鍵：上一步　N：講稿　P：講者視窗　F：全螢幕　T：夜晚／白天</div>
+
+<!-- libraries (local copies: works offline, open this file directly) -->
+<script src="lib/three.min.js"></script>
+<!-- engine and kits (each kit = one global: Kit2D, Kit3D, Home, KeyPoint) -->
+<script src="js/engine.js"></script>
+<script src="js/three-view.js"></script>
+<script src="js/kit2d.js"></script>
+<script src="js/kit3d.js"></script>
+<script src="js/home.js"></script>
+<script src="js/keypoint.js"></script>
+<!-- editable text -->
+<script src="js/content.js"></script>
+<!-- speaker notes (generated from docs/script.txt by tools/make_notes.py) -->
+<script src="js/notes.js"></script>
+<!-- scenes, in ORDER (js/engine.js).  Scene builders only edit their own scenes/<id>.js -->
+<script src="scenes/title.js"></script>
+<script src="scenes/open.js"></script>
+<script src="scenes/p1.js"></script>
+<script src="scenes/p1b.js"></script>
+<script src="scenes/p2.js"></script>
+<script src="scenes/p3.js"></script>
+<script src="scenes/p4.js"></script>
+<script src="scenes/p5.js"></script>
+<script src="scenes/vocab.js"></script>
+<script src="scenes/end.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

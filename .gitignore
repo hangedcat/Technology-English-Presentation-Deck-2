@@ -1,0 +1,7 @@
+# Only what the slides need is published: index.html, css/, js/, scenes/, lib/, assets/
+# (the font licence files in assets/fonts/ must stay with the fonts).
+# Development files stay on this computer:
+docs/
+tools/
+node_modules/
+*.log
