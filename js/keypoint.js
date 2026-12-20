@@ -57,8 +57,9 @@ const KeyPoint = (() => {
     if (K.segs.length !== beats.length) console.warn(`[KeyPoint] KEYPOINTS[${kp}] has ${K.segs.length} segments but ${beats.length} beats were given`);
     const veil = document.createElement('div'); veil.className = 'kp-veil';
     const pg = document.createElement('div'); pg.className = 'kp-page';
-    const segs = K.segs.map((s, i) => segHtml(s, K.marks || [], K.bold || [], i)).join(' ');
-    pg.innerHTML = `<div class="kp-ribbon">課本重點</div><div class="kp-head"><span>${esc(UNIT)}</span><span class="kp-part">Part ${K.part}</span></div><div class="kp-body"><p class="kp-text">${segs}</p></div>`;
+    /* one row per segment: English on the left, its Chinese translation (KEYPOINTS[kp].zh) on the right */
+    const segs = K.segs.map((s, i) => segHtml(s, K.marks || [], K.bold || [], i) + `<span class="seg zh" data-i="${i}"><span class="ph" style="--d:.2s">${esc((K.zh || [])[i] || '')}</span></span>`).join('');
+    pg.innerHTML = `<div class="kp-ribbon">課本重點</div><div class="kp-head"><span>${esc(UNIT)}</span><span class="kp-part">Part ${K.part}</span></div><div class="kp-body"><div class="kp-text">${segs}</div></div>`;
     stage.appendChild(veil); stage.appendChild(pg);
     const tx = pg.querySelector('.kp-text'), segEls = [...pg.querySelectorAll('.seg')];
     /* biggest type that lets the whole sentence fit the page (measured once, fonts are loaded) */
@@ -71,8 +72,8 @@ const KeyPoint = (() => {
     beatHooks.push(bt => {
       const on = bt >= lead && bt <= last;
       veil.classList.toggle('on', on); pg.classList.toggle('on', on);
-      segEls.forEach((el2, i) => {
-        const shown = bt >= beats[i], old = i + 1 < beats.length && bt >= beats[i + 1];
+      segEls.forEach(el2 => {
+        const i = +el2.dataset.i, shown = bt >= beats[i], old = i + 1 < beats.length && bt >= beats[i + 1];
         el2.classList.toggle('old', shown && old);
         el2.querySelectorAll('.ph').forEach(p => p.classList.toggle('in', shown));
       });

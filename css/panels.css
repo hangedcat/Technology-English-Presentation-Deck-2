@@ -18,7 +18,9 @@
   font-weight:900;font-size:30px;line-height:1.14;letter-spacing:.04em;writing-mode:vertical-rl;text-orientation:upright}
 .kp-body{height:100%;overflow:hidden}
 .kp-text{margin:0;font-family:"SerifEN","Noto Serif",Georgia,serif;font-weight:500;font-size:var(--kpfs,52px);line-height:1.46;color:var(--page-ink);text-align:left}
+.kp-text{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:.7em;align-content:start}
 .kp-text .seg{transition:opacity .5s ease}
+.kp-text .zh{font-family:"NotoTC","Microsoft JhengHei",sans-serif;font-weight:500;line-height:1.6;border-left:2px solid #D9D3C0;padding-left:28px}
 .kp-text .seg.old{opacity:.5}
 .kp-text .ph{opacity:0;transition:opacity .2s ease}
 .kp-text .ph.in{opacity:1;transition:opacity .35s ease var(--d,0s)}
